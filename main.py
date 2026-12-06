@@ -9,8 +9,29 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
+from datetime import datetime
 
 import config
+
+
+def 수면시간_정수(원값):
+    if "~" not in 원값:
+        return int(원값)
+
+    시작문자열, 종료문자열 = 원값.split("~")
+    시작 = datetime.strptime(시작문자열.strip(), "%H:%M")
+    종료 = datetime.strptime(종료문자열.strip(), "%H:%M")
+
+    시작분 = 시작.hour * 60 + 시작.minute
+    종료분 = 종료.hour * 60 + 종료.minute
+    if 종료분 < 시작분:
+        종료분 += 24 * 60
+
+    지속분 = 종료분 - 시작분
+    if 지속분 % 60 != 0:
+        raise ValueError("수면 시간이 정수 시간이 아닙니다")
+
+    return 지속분 // 60
 
 
 def 읽기(경로):
@@ -40,7 +61,10 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            if 설정["이름"] == "수면기록":
+                값 = 수면시간_정수(원값)
+            else:
+                값 = int(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
