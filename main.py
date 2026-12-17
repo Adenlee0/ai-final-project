@@ -157,3 +157,8 @@ def main():
     이름 = input("\n찾을 분류 이름 (건너뛰려면 Enter): ").strip()
     if 이름:
         찾기(묶음, 이름, 설정["단위"])
+
+
+
+if __name__ == "__main__":
+    main()
